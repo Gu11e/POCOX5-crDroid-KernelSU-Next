@@ -238,6 +238,10 @@ jobs:
         p = Path("drivers/kernelsu/feature/selinux_hide.c")
         s = p.read_text()
 
+        if "ksu_input_hook" not in s:
+            print("No legacy ksu_input_hook references; compatibility patch not needed.")
+            raise SystemExit(0)
+
         old = """#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 10, 0)
         extern bool ksu_input_hook __read_mostly __attribute__((weak));
         #else
