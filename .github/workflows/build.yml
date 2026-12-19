@@ -403,9 +403,11 @@ jobs:
       run: |
         BUILD_DATE="$(git show -s --date=format:'%Y.%m.%d' --format='%cd' HEAD)"
         SHORT_SHA="$(git rev-parse --short=7 HEAD)"
-        VERSION="v${BUILD_DATE}-${SHORT_SHA}"
+        BRANCH="${GITHUB_REF_NAME}"
+        VERSION="v${BUILD_DATE}-${BRANCH}-${SHORT_SHA}"
 
         echo "BUILD_DATE=${BUILD_DATE}" >> "$GITHUB_ENV"
+        echo "BRANCH=${BRANCH}" >> "$GITHUB_ENV"
         echo "SHORT_SHA=${SHORT_SHA}" >> "$GITHUB_ENV"
         echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
 
@@ -447,6 +449,7 @@ jobs:
           --title "POCO X5 KernelSU-Next ${VERSION}" \
           --notes "Automated kernel build.
 
+        crDroid branch: ${BRANCH}
         Device: POCO X5 5G (moonstone)
         KernelSU-Next: legacy / manual hooks
         Kprobes: enabled
