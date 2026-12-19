@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - '16.0'
+      - '17.0'
 
 permissions:
   contents: write
